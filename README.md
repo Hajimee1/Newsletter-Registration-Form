@@ -8,7 +8,7 @@ The goal was to create a clean and interactive user interface where users can su
 
 ## 🔗 Live Demo
 
-👉 [Live Site URL](https://your-live-demo-link.com)
+👉 [Live Site URL](https://hajimee1.github.io/Newsletter-Registration-Form/)
 
 ---
 
@@ -70,6 +70,6 @@ The design changes depending on the screen size, providing a smooth experience o
 ## 🚀 Setup
 
 ```bash
-git clone https://github.com/yourusername/newsletter-signup.git
-cd newsletter-signup
+git clone https://github.com/Hajimee1/Newsletter-Registration-Form.git
+cd Newsletter-Registration-Form
 ```
