@@ -1,0 +1,330 @@
+/* ---------------------- Font implement ---------------------- */
+@font-face {
+  font-family: "Roboto";
+  src: url("Roboto-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("Roboto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------- Font implement ---------------------- */
+
+/* ---------------------- Color Theme ---------------------- */
+:root {
+  /* ### Primary */
+  --error-color: hsl(4, 100%, 67%);
+
+  /* ### Neutral */
+
+  --text-primary: hsl(234, 29%, 20%);
+  --dark-bg: hsl(235, 18%, 26%);
+  --text-placeholder: hsl(0, 0%, 58%);
+  --light-bg: hsl(0, 0%, 100%);
+
+  /* Font root */
+  --font-main: "Roboto", system-ui, sans-serif;
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+}
+
+/* ---------------------- Color Theme ---------------------- */
+
+/* ---------------------- Global Reset ---------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+li {
+  list-style: none;
+}
+
+input,
+button {
+  font: inherit;
+}
+input {
+  border: none;
+  outline: none;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* ---------------------- Global Reset ---------------------- */
+/* ---------------------- Font Configuration ---------------------- */
+h1,
+h2,
+h3 {
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+p {
+  font-weight: var(--fw-regular);
+}
+.form__info {
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+}
+.header,
+.success__header {
+  font-size: clamp(2.5rem, 1.2rem + 2.5vw, 3.5rem);
+}
+/* ---------------------- Font Configuration ---------------------- */
+/* ---------------------- Body ---------------------- */
+body {
+  font-size: 1rem;
+  font-family: var(--font-main);
+  font-weight: var(--fw-regular);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+/* ---------------------- Body ---------------------- */
+/* ---------------------- Main Image ---------------------- */
+.image__container {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background-image: url(../assets/images/illustration-sign-up-mobile.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+/* ---------------------- Main Image ---------------------- */
+/* ---------------------- Content Area ---------------------- */
+.text__area {
+  width: min(100% - 2.5rem, 50rem);
+  padding: 2rem 0;
+  margin: auto;
+  display: grid;
+  gap: 1.5rem;
+}
+/* ---------------------- Content Area ---------------------- */
+/* ---------------------- List Items ---------------------- */
+
+.list {
+  display: grid;
+  gap: 0.5rem;
+}
+.list__item {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 0.75rem;
+}
+.list__item::before {
+  content: "";
+  display: inline-block;
+
+  width: 21px;
+  height: 21px;
+
+  background-image: url("../assets/images/icon-list.svg");
+}
+
+/* ---------------------- List Items ---------------------- */
+
+/* ---------------------- Form Items ---------------------- */
+.form {
+  display: grid;
+  gap: 0.5rem;
+  position: relative;
+}
+
+/* ---------------------- Mail input ---------------------- */
+.mail {
+  padding: 0.8rem 0;
+  padding-left: 1rem;
+  border: 1px solid hsla(0, 0%, 58%, 0.6);
+  border-radius: 0.5rem;
+}
+.mail::placeholder {
+  color: var(--text-placeholder);
+}
+/* --------------- Mail states --------------- */
+.form.invalid:not(:focus-within) .mail {
+  border-color: var(--error-color);
+  color: var(--error-color);
+}
+.form:focus-within .mail {
+  outline: 1px solid var(--text-primary);
+}
+/* --------------- Mail states --------------- */
+/* ---------------------- Mail input ---------------------- */
+/* ---------------------- Submit Button ---------------------- */
+.submit-btn,
+.dismiss-btn {
+  height: fit-content;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  background-color: var(--text-primary);
+  color: var(--light-bg);
+  cursor: url(../assets/images/Pointer.png), pointer;
+}
+.dismiss-btn:hover {
+  background: linear-gradient(
+    90deg,
+    hsl(345, 100%, 65%) 0%,
+    hsl(355, 100%, 66%) 35%,
+    hsl(10, 100%, 65%) 65%,
+    hsl(20, 100%, 60%) 100%
+  );
+  transition: 0.4s;
+  filter: brightness(1.1);
+}
+/* --------------- Button State --------------- */
+.form:focus-within .submit-btn {
+  background: linear-gradient(
+    90deg,
+    hsl(345, 100%, 65%) 0%,
+    hsl(355, 100%, 66%) 35%,
+    hsl(10, 100%, 65%) 65%,
+    hsl(20, 100%, 60%) 100%
+  );
+  transition: 0.4s;
+  filter: brightness(1.1);
+}
+/* --------------- Button State --------------- */
+/* ----------------------Submit Button ---------------------- */
+
+/* --------------- Form State --------------- */
+.error-state {
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  color: var(--error-color);
+  transform: translateY(-4px);
+  transition: 0.2s ease;
+}
+.form.invalid .error-state {
+  transform: translateY(0px);
+  opacity: 1;
+}
+.success {
+  display: none;
+}
+.success.active {
+  display: grid;
+  position: fixed;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--light-bg);
+  inset: 0;
+
+  z-index: 999;
+}
+.success__container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  height: 100vh;
+  padding: 2rem 1rem;
+  padding-top: 10rem;
+}
+.dismiss-btn {
+  margin-top: auto;
+}
+
+/* --------------- Form State --------------- */
+.attribution {
+  color: var(--text-primary);
+}
+a {
+  color: var(--error-color);
+}
+@media (min-width: 768px) {
+  .image__container {
+    aspect-ratio: 6/4;
+    border-radius: 1.5rem;
+
+    background-image: url(../assets/images/illustration-sign-up-tablet.svg);
+  }
+  .success.active {
+    place-items: center;
+    background-color: var(--dark-bg);
+  }
+  .success__container {
+    display: grid;
+    gap: 2rem;
+    height: auto;
+    padding: 4rem;
+    width: 33rem;
+    background-color: var(--light-bg);
+    border-radius: 3rem;
+  }
+  .dismiss-btn {
+    padding: 0.8rem 2rem;
+    border-radius: 0.5rem;
+    background-color: var(--text-primary);
+    margin: 0.5rem 0;
+  }
+  .text__area {
+    padding-left: 1rem;
+  }
+  .submit-btn {
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  body {
+    background-color: var(--dark-bg);
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 50% 1fr;
+    grid-template-areas: "a b";
+    padding: 1.5rem;
+    width: 60rem;
+    background-color: var(--light-bg);
+    border-radius: 1.5rem;
+    gap: 3rem;
+  }
+  .img__section {
+    grid-area: b;
+  }
+  .text__area {
+    grid-area: a;
+  }
+  .image__container {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 400 / 593;
+    border-radius: 1.5rem;
+    background-image: url(../assets/images/illustration-sign-up-desktop.svg);
+  }
+}
